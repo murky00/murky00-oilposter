@@ -17,12 +17,26 @@
     .editor-card {
       background: #ffffff; border-radius: 12px; padding: 14px;
       margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 520px; margin-left: auto; margin-right: auto;
     }
-    .editor-title { font-size: 15px; font-weight: bold; margin-bottom: 12px; color: #1a1a1a; }
-    .form-row { display: flex; align-items: center; margin-bottom: 9px; }
-    .form-row label { width: 95px; font-size: 13px; color: #555; flex-shrink: 0; }
+    .editor-title { font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #1a1a1a; }
+    .section-group-title {
+      font-size: 13px; font-weight: bold; color: #096dd9;
+      background: #f0f7ff; padding: 5px 10px; border-radius: 6px;
+      margin: 12px 0 8px; border-left: 3px solid #1890ff;
+    }
+    .sub-item-box {
+      background: #fafafa; border: 1px solid #eceef2; border-radius: 8px;
+      padding: 8px 10px 2px; margin-bottom: 8px;
+    }
+    .sub-item-label {
+      font-size: 12px; font-weight: bold; color: #666; margin-bottom: 6px;
+    }
+    .form-row { display: flex; align-items: center; margin-bottom: 8px; }
+    .form-row label { width: 95px; font-size: 12.5px; color: #555; flex-shrink: 0; }
     .form-row input, .form-row textarea {
-      flex: 1; padding: 7px 10px; border: 1px solid #dcdfe6; border-radius: 6px; font-size: 13px;
+      flex: 1; padding: 6px 9px; border: 1px solid #dcdfe6; border-radius: 6px;
+      font-size: 13px; background: #fff;
     }
     .btn-generate {
       width: 100%; padding: 12px; background: linear-gradient(135deg, #1890ff, #096dd9);
@@ -38,93 +52,190 @@
     #posterCanvas {
       width: 375px; height: 812px; flex-shrink: 0; position: relative;
       background-size: cover; background-position: center bottom; background-repeat: no-repeat;
-      overflow: hidden; padding: 20px 14px; display: flex; flex-direction: column;
-      justify-content: center; 
+      overflow: hidden; padding: 18px 14px; display: flex; flex-direction: column;
+      justify-content: center;
       /* 优先读取同目录下的 bg.jpg */
       background-image: url('bg.jpg');
     }
 
-    /* 顶部标题区 */
-    .poster-header { 
-      text-align: center; 
-      margin-top: 36px;
+    /* 顶部标题区（完整保留原字体颜色与金光阴影） */
+    .poster-header {
+      text-align: center;
+      margin-top: 20px;
       margin-bottom: 10px;
     }
     .main-title {
-      font-size: 28px; 
-      font-weight: 900; 
-      color: #F9FFF6; 
+      font-size: 28px;
+      font-weight: 900;
+      color: #F9FFF6;
       letter-spacing: 2px;
-      text-shadow: 
-        0 0 6px #ffcc00, 
-        0 0 14px #ff9900, 
+      text-shadow:
+        0 0 6px #ffcc00,
+        0 0 14px #ff9900,
         0 0 25px rgba(255, 153, 0, 0.85),
         0 2px 4px rgba(0, 0, 0, 0.95);
     }
     .date-badge {
-      display: inline-block; 
+      display: inline-block;
       margin-top: 6px;
       background: #1f0b06;
       border: 1.5px solid #dca85b;
-      color: #F9FFF6; 
-      font-size: 13px; 
+      color: #F9FFF6;
+      font-size: 13px;
       font-weight: 800;
-      padding: 2px 18px; 
-      border-radius: 20px; 
+      padding: 2px 18px;
+      border-radius: 20px;
       letter-spacing: 1px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
 
-    /* 🌟 核心主卡片：实体双层边框 */
+    /* 🌟 核心主卡片：实体双层边框（完整保留原配色） */
     .price-card-outer {
-      background: #e8bd70;               
-      border: 2px solid #a87226;          
+      background: #e8bd70;
+      border: 2px solid #a87226;
       border-radius: 20px;
-      padding: 3px;                      
+      padding: 3px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .price-card-inner {
       background: linear-gradient(180deg, #fffdf8 0%, #fff3de 45%, #ffe6c2 100%);
-      border: 1.5px solid #b58133;        
+      border: 1.5px solid #b58133;
       border-radius: 16px;
       overflow: hidden;
     }
 
-    /* 表格行布局 */
+    /* 板块标题（现货价格 / 期货价格） */
+    .section-bar {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: #561715;
+      letter-spacing: 3px;
+      padding: 5px 0;
+      background: rgba(232, 189, 112, 0.25);
+      border-bottom: 1.5px solid #733c16;
+    }
+    .section-bar.futures-bar {
+      border-top: 1.5px solid #733c16;
+    }
+
+    /* 现货表格行布局（完整保留原样式） */
     .table-row {
-      display: flex; align-items: center; min-height: 66px;
+      display: flex;
+      align-items: center;
+      min-height: 52px;
       border-bottom: 1px solid #733c16;
     }
-    .table-row:last-child { border-bottom: none; }
+    .table-row.last-spot {
+      border-bottom: none;
+    }
 
     /* 表格左列 */
     .col-left {
-      width: 50%; padding: 6px 8px; text-align: center;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      border-right: 1px solid #733c16; min-height: 66px;
+      width: 50%;
+      padding: 5px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid #733c16;
+      min-height: 52px;
     }
     /* 表格右列 */
     .col-right {
-      width: 50%; padding: 6px 12px; text-align: center;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      position: relative; min-height: 66px;
+      width: 50%;
+      padding: 5px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 52px;
     }
 
-    /* 👉 统一的品名样式（黑体、粗重、多行整洁） */
-    .oil-title-normal { 
-      font-size: 15px; 
-      font-weight: 900; 
-      color: #111111; 
-      letter-spacing: -0.2px; 
+    /* 品名样式 */
+    .oil-title-normal {
+      font-size: 14px;
+      font-weight: 900;
+      color: #111111;
+      letter-spacing: -0.2px;
       line-height: 1.25;
     }
 
-    /* 价格与说明角标 */
-    .price-large { font-size: 29px; font-weight: 900; color: #561715; letter-spacing: -0.8px; line-height: 1; }
-    .sub-note { font-size: 11px; font-weight: 700; color: #222222; margin-top: 4px; }
-    .ship-tag { position: absolute; right: 12px; bottom: 3px; font-size: 10px; color: #111111; font-weight: 800; }
+    /* 价格与说明角标（完整保留原字体颜色） */
+    .price-large {
+      font-size: 25px;
+      font-weight: 900;
+      color: #561715;
+      letter-spacing: -0.8px;
+      line-height: 1.05;
+    }
+    .sub-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #222222;
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+    .ship-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 3px;
+      font-size: 10px;
+      color: #111111;
+      font-weight: 800;
+    }
 
-    /* 🌟 底部条款卡片 */
+    /* 期货双栏网格（延续原表线与字体颜色） */
+    .futures-grid {
+      display: flex;
+    }
+    .futures-col {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+    }
+    .futures-col-left {
+      border-right: 1px solid #733c16;
+    }
+    .futures-item {
+      padding: 7px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid #733c16;
+      min-height: 62px;
+    }
+    .futures-item.last-fut {
+      border-bottom: none;
+    }
+    .futures-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: #111111;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .futures-price {
+      font-size: 23px;
+      font-weight: 900;
+      color: #561715;
+      letter-spacing: -0.6px;
+      line-height: 1.05;
+    }
+    .futures-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #222222;
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+
+    /* 🌟 底部条款卡片（完整保留原样式） */
     .terms-card-outer {
       background: #e8bd70;
       border: 2px solid #a87226;
@@ -138,29 +249,26 @@
       background: linear-gradient(180deg, #fffdf8 0%, #fff3de 45%, #ffe6c2 100%);
       border: 1.5px solid #b58133;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       text-align: center;
     }
     .terms-header {
-      font-size: 14px; font-weight: 900; color: #111111; letter-spacing: 2px; margin-bottom: 6px;
+      font-size: 14px; font-weight: 900; color: #111111; letter-spacing: 2px; margin-bottom: 5px;
     }
-    
-    /* 条款多行容器 */
-    .terms-content { 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
+    .terms-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 3px; /* 条款之间的微小间隙，清晰不挤 */
+      gap: 3px;
     }
     .term-line {
-      font-size: 12.5px; 
-      color: #111111; 
-      line-height: 1.45; 
+      font-size: 12.5px;
+      color: #111111;
+      line-height: 1.45;
       font-weight: 800;
     }
-
-    .terms-contact { 
+    .terms-contact {
       font-size: 18px; font-weight: 900; color: #111111; margin-top: 6px; letter-spacing: 0.5px;
     }
 
@@ -185,6 +293,8 @@
   <!-- 控制与修改面板 -->
   <div class="editor-card">
     <div class="editor-title">⚙️ 运营快捷修改面板</div>
+
+    <div class="section-group-title">📌 基础信息</div>
     <div class="form-row">
       <label>背景图片</label>
       <input type="file" id="bgUploader" accept="image/*">
@@ -195,54 +305,82 @@
     </div>
     <div class="form-row">
       <label>胶囊日期</label>
-      <input type="text" id="iptDate" value="10月16日">
+      <input type="text" id="iptDate" value="12月16日">
     </div>
 
-    <!-- 第1项 -->
+    <div class="section-group-title">⛽ 现货价格（品名与价格同时留空则隐藏）</div>
     <div class="form-row">
-      <label>第一项品名</label>
-      <input type="text" id="iptName1" value="南通焯盛库 0号柴油">
-    </div>
-    <div class="form-row">
-      <label>第一项报价</label>
-      <input type="text" id="iptPrice1" value="面议">
-    </div>
-    <div class="form-row">
-      <label>第一项备注</label>
-      <input type="text" id="iptNote1" value="泰炼小密度0.816">
+      <label>板块标题</label>
+      <input type="text" id="iptSpotHeader" value="现货价格">
     </div>
 
-    <!-- 第2项 -->
-    <div class="form-row">
-      <label>第二项品名</label>
-      <input type="text" id="iptName2" value="南通焯盛库-10号柴油">
-    </div>
-    <div class="form-row">
-      <label>第二项价格</label>
-      <input type="text" id="iptPrice2" value="9600元">
+    <div class="sub-item-box">
+      <div class="sub-item-label">现货第 1 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptName1" value="南通焯盛库 0号柴油"></div>
+      <div class="form-row"><label>报价</label><input type="text" id="iptPrice1" value="面议"></div>
+      <div class="form-row"><label>备注说明</label><input type="text" id="iptNote1" value="泰炼小密度0.816" placeholder="选填，显示在价格下方"></div>
+      <div class="form-row"><label>右下角标</label><input type="text" id="iptTag1" value="" placeholder="选填，如：船单"></div>
     </div>
 
-    <!-- 第3项 -->
-    <div class="form-row">
-      <label>第三项品名</label>
-      <input type="text" id="iptName3" value="德桥92号汽油">
-    </div>
-    <div class="form-row">
-      <label>第三项价格</label>
-      <input type="text" id="iptPrice3" value="10150/吨">
+    <div class="sub-item-box">
+      <div class="sub-item-label">现货第 2 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptName2" value="南通焯盛库-10号柴油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptPrice2" value="9600元"></div>
+      <div class="form-row"><label>备注说明</label><input type="text" id="iptNote2" value="" placeholder="选填，显示在价格下方"></div>
+      <div class="form-row"><label>右下角标</label><input type="text" id="iptTag2" value="船单" placeholder="选填，如：船单"></div>
     </div>
 
-    <!-- 第4项 -->
-    <div class="form-row">
-      <label>第四项品名</label>
-      <input type="text" id="iptName4" value="德桥95号汽油">
-    </div>
-    <div class="form-row">
-      <label>第四项价格</label>
-      <input type="text" id="iptPrice4" value="10250/吨">
+    <div class="sub-item-box">
+      <div class="sub-item-label">现货第 3 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptName3" value="德桥92号汽油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptPrice3" value="10150/吨"></div>
+      <div class="form-row"><label>备注说明</label><input type="text" id="iptNote3" value="" placeholder="选填，显示在价格下方"></div>
+      <div class="form-row"><label>右下角标</label><input type="text" id="iptTag3" value="船单" placeholder="选填，如：船单"></div>
     </div>
 
-    <!-- 底部条款配置（独立3条） -->
+    <div class="sub-item-box">
+      <div class="sub-item-label">现货第 4 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptName4" value="德桥95号汽油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptPrice4" value="10250/吨"></div>
+      <div class="form-row"><label>备注说明</label><input type="text" id="iptNote4" value="" placeholder="选填，显示在价格下方"></div>
+      <div class="form-row"><label>右下角标</label><input type="text" id="iptTag4" value="船单" placeholder="选填，如：船单"></div>
+    </div>
+
+    <div class="section-group-title">📈 期货价格（品名与价格同时留空则隐藏）</div>
+    <div class="form-row">
+      <label>板块标题</label>
+      <input type="text" id="iptFutureHeader" value="期货价格">
+    </div>
+
+    <div class="sub-item-box">
+      <div class="sub-item-label">期货左栏 - 第 1 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptFutName1" value="南通焯盛库 0号柴油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptFutPrice1" value="8280元"></div>
+      <div class="form-row"><label>提货/付款</label><input type="text" id="iptFutNote1" value="(25天提货,需付全款)" placeholder="选填"></div>
+    </div>
+
+    <div class="sub-item-box">
+      <div class="sub-item-label">期货左栏 - 第 2 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptFutName2" value="南通焯盛库 0号柴油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptFutPrice2" value="8380元"></div>
+      <div class="form-row"><label>提货/付款</label><input type="text" id="iptFutNote2" value="(25天提货,需付30%)" placeholder="选填"></div>
+    </div>
+
+    <div class="sub-item-box">
+      <div class="sub-item-label">期货右栏 - 第 1 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptFutName3" value="德桥92号汽油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptFutPrice3" value="8280元"></div>
+      <div class="form-row"><label>提货/付款</label><input type="text" id="iptFutNote3" value="(25天提货,需付全款)" placeholder="选填"></div>
+    </div>
+
+    <div class="sub-item-box">
+      <div class="sub-item-label">期货右栏 - 第 2 项</div>
+      <div class="form-row"><label>品名</label><input type="text" id="iptFutName4" value="德桥92号汽油"></div>
+      <div class="form-row"><label>价格</label><input type="text" id="iptFutPrice4" value="8380元"></div>
+      <div class="form-row"><label>提货/付款</label><input type="text" id="iptFutNote4" value="(25天提货,需付30%)" placeholder="选填"></div>
+    </div>
+
+    <div class="section-group-title">📜 交易条款与联系人</div>
     <div class="form-row">
       <label>条款栏标题</label>
       <input type="text" id="iptTermsHeader" value="—— 交易条款 ——">
@@ -263,13 +401,14 @@
       <label>联系人电话</label>
       <input type="text" id="iptContact" value="联系人: 曹先生 13611945990">
     </div>
+
     <button class="btn-generate" onclick="exportPoster()">📸 生成发布高清海报</button>
   </div>
 
   <!-- 海报排版渲染区域 -->
   <div class="poster-box">
     <div id="posterCanvas">
-      
+
       <!-- 顶部标题与胶囊日期 -->
       <div class="poster-header">
         <div class="main-title" id="viewTitle">中亭石化报价单</div>
@@ -281,49 +420,91 @@
       <!-- 核心金色双层实体主卡片 -->
       <div class="price-card-outer">
         <div class="price-card-inner">
-          <!-- 第 1 行：品名样式现已与下方完全统一 -->
-          <div class="table-row">
-            <div class="col-left">
-              <div class="oil-title-normal" id="viewName1">南通焯盛库 0号柴油</div>
+
+          <!-- 现货价格板块 -->
+          <div class="section-bar" id="viewSpotHeader">现货价格</div>
+          <div id="spotList">
+            <!-- 第 1 行 -->
+            <div class="table-row" id="spotRow1">
+              <div class="col-left">
+                <div class="oil-title-normal" id="viewName1">南通焯盛库 0号柴油</div>
+              </div>
+              <div class="col-right">
+                <div class="price-large" id="viewPrice1" style="font-size:27px;">面议</div>
+                <div class="sub-note" id="viewNote1">泰炼小密度0.816</div>
+                <div class="ship-tag" id="viewTag1" style="display:none;"></div>
+              </div>
             </div>
-            <div class="col-right">
-              <div class="price-large" id="viewPrice1" style="font-size:31px;">面议</div>
-              <div class="sub-note" id="viewNote1">泰炼小密度0.816</div>
+
+            <!-- 第 2 行 -->
+            <div class="table-row" id="spotRow2">
+              <div class="col-left">
+                <div class="oil-title-normal" id="viewName2">南通焯盛库-10号柴油</div>
+              </div>
+              <div class="col-right">
+                <div class="price-large" id="viewPrice2">9600元</div>
+                <div class="sub-note" id="viewNote2" style="display:none;"></div>
+                <div class="ship-tag" id="viewTag2">船单</div>
+              </div>
+            </div>
+
+            <!-- 第 3 行 -->
+            <div class="table-row" id="spotRow3">
+              <div class="col-left">
+                <div class="oil-title-normal" id="viewName3">德桥92号汽油</div>
+              </div>
+              <div class="col-right">
+                <div class="price-large" id="viewPrice3">10150/吨</div>
+                <div class="sub-note" id="viewNote3" style="display:none;"></div>
+                <div class="ship-tag" id="viewTag3">船单</div>
+              </div>
+            </div>
+
+            <!-- 第 4 行 -->
+            <div class="table-row last-spot" id="spotRow4">
+              <div class="col-left">
+                <div class="oil-title-normal" id="viewName4">德桥95号汽油</div>
+              </div>
+              <div class="col-right">
+                <div class="price-large" id="viewPrice4">10250/吨</div>
+                <div class="sub-note" id="viewNote4" style="display:none;"></div>
+                <div class="ship-tag" id="viewTag4">船单</div>
+              </div>
             </div>
           </div>
 
-          <!-- 第 2 行 -->
-          <div class="table-row">
-            <div class="col-left">
-              <div class="oil-title-normal" id="viewName2">南通焯盛库-10号柴油</div>
+          <!-- 期货价格板块 -->
+          <div class="section-bar futures-bar" id="viewFutureHeader">期货价格</div>
+          <div class="futures-grid" id="futuresGrid">
+            <!-- 左栏 -->
+            <div class="futures-col futures-col-left">
+              <div class="futures-item" id="futItem1">
+                <div class="futures-name" id="viewFutName1">南通焯盛库 0号柴油</div>
+                <div class="futures-price" id="viewFutPrice1">8280元</div>
+                <div class="futures-note" id="viewFutNote1">(25天提货,需付全款)</div>
+              </div>
+              <div class="futures-item last-fut" id="futItem2">
+                <div class="futures-name" id="viewFutName2">南通焯盛库 0号柴油</div>
+                <div class="futures-price" id="viewFutPrice2">8380元</div>
+                <div class="futures-note" id="viewFutNote2">(25天提货,需付30%)</div>
+              </div>
             </div>
-            <div class="col-right">
-              <div class="price-large" id="viewPrice2">9600元</div>
-              <div class="ship-tag">船单</div>
+
+            <!-- 右栏 -->
+            <div class="futures-col">
+              <div class="futures-item" id="futItem3">
+                <div class="futures-name" id="viewFutName3">德桥92号汽油</div>
+                <div class="futures-price" id="viewFutPrice3">8280元</div>
+                <div class="futures-note" id="viewFutNote3">(25天提货,需付全款)</div>
+              </div>
+              <div class="futures-item last-fut" id="futItem4">
+                <div class="futures-name" id="viewFutName4">德桥92号汽油</div>
+                <div class="futures-price" id="viewFutPrice4">8380元</div>
+                <div class="futures-note" id="viewFutNote4">(25天提货,需付30%)</div>
+              </div>
             </div>
           </div>
 
-          <!-- 第 3 行 -->
-          <div class="table-row">
-            <div class="col-left">
-              <div class="oil-title-normal" id="viewName3">德桥92号汽油</div>
-            </div>
-            <div class="col-right">
-              <div class="price-large" id="viewPrice3">10150/吨</div>
-              <div class="ship-tag">船单</div>
-            </div>
-          </div>
-
-          <!-- 第 4 行 -->
-          <div class="table-row">
-            <div class="col-left">
-              <div class="oil-title-normal" id="viewName4">德桥95号汽油</div>
-            </div>
-            <div class="col-right">
-              <div class="price-large" id="viewPrice4">10250/吨</div>
-              <div class="ship-tag">船单</div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -331,7 +512,6 @@
       <div class="terms-card-outer">
         <div class="terms-card-inner">
           <div class="terms-header" id="viewTermsHeader">—— 交易条款 ——</div>
-          <!-- 3条独立条款容器 -->
           <div class="terms-content">
             <div class="term-line" id="viewTerm1">以上报价船单可以平仓，可以送到</div>
             <div class="term-line" id="viewTerm2" style="display:none;"></div>
@@ -365,33 +545,112 @@
     });
 
     // 2. 双向文字同步
-    const linkInput = (iptId, viewId, isHtml = false) => {
-      document.getElementById(iptId).addEventListener('input', function(e) {
-        let val = e.target.value;
-        if (isHtml) {
-          document.getElementById(viewId).innerHTML = val.replace(/\\n/g, '<br>');
-        } else {
-          document.getElementById(viewId).innerText = val;
-        }
-      });
+    const linkInput = (iptId, viewId) => {
+      const input = document.getElementById(iptId);
+      const target = document.getElementById(viewId);
+      const sync = () => {
+        target.innerText = input.value;
+      };
+      input.addEventListener('input', sync);
+      sync();
     };
     linkInput('iptTitle', 'viewTitle');
     linkInput('iptDate', 'viewDate');
-    linkInput('iptName1', 'viewName1', true);
-    linkInput('iptPrice1', 'viewPrice1');
-    linkInput('iptNote1', 'viewNote1');
-
-    linkInput('iptName2', 'viewName2');
-    linkInput('iptPrice2', 'viewPrice2');
-    linkInput('iptName3', 'viewName3');
-    linkInput('iptPrice3', 'viewPrice3');
-    linkInput('iptName4', 'viewName4');
-    linkInput('iptPrice4', 'viewPrice4');
-
+    linkInput('iptSpotHeader', 'viewSpotHeader');
+    linkInput('iptFutureHeader', 'viewFutureHeader');
     linkInput('iptTermsHeader', 'viewTermsHeader');
     linkInput('iptContact', 'viewContact');
 
-    // 👉 条款 1、2、3 动态自适应绑定（留空不显示）
+    // 现货项动态绑定（品名和价格都留空则整行隐藏）
+    const updateSpotBorders = () => {
+      const visibleRows = [1, 2, 3, 4]
+        .map(i => document.getElementById(`spotRow${i}`))
+        .filter(el => el.style.display !== 'none');
+      visibleRows.forEach((el, idx) => {
+        el.classList.toggle('last-spot', idx === visibleRows.length - 1);
+      });
+    };
+
+    [1, 2, 3, 4].forEach(i => {
+      const nameIpt = document.getElementById(`iptName${i}`);
+      const priceIpt = document.getElementById(`iptPrice${i}`);
+      const noteIpt = document.getElementById(`iptNote${i}`);
+      const tagIpt = document.getElementById(`iptTag${i}`);
+
+      const rowEl = document.getElementById(`spotRow${i}`);
+      const nameView = document.getElementById(`viewName${i}`);
+      const priceView = document.getElementById(`viewPrice${i}`);
+      const noteView = document.getElementById(`viewNote${i}`);
+      const tagView = document.getElementById(`viewTag${i}`);
+
+      const syncSpot = () => {
+        const n = nameIpt.value;
+        const p = priceIpt.value;
+        const nt = noteIpt.value;
+        const tg = tagIpt.value;
+
+        nameView.innerHTML = n.replace(/\\n/g, '<br>');
+        priceView.innerText = p;
+        noteView.innerText = nt;
+        noteView.style.display = nt.trim() ? 'block' : 'none';
+
+        tagView.innerText = tg;
+        tagView.style.display = tg.trim() ? 'block' : 'none';
+
+        rowEl.style.display = (n.trim() || p.trim()) ? 'flex' : 'none';
+        updateSpotBorders();
+      };
+
+      nameIpt.addEventListener('input', syncSpot);
+      priceIpt.addEventListener('input', syncSpot);
+      noteIpt.addEventListener('input', syncSpot);
+      tagIpt.addEventListener('input', syncSpot);
+      syncSpot();
+    });
+
+    // 期货项动态绑定（品名和价格都留空则隐藏，并自动处理左右两栏底边线）
+    const updateFutureBorders = () => {
+      [[1, 2], [3, 4]].forEach(pair => {
+        const visible = pair
+          .map(i => document.getElementById(`futItem${i}`))
+          .filter(el => el.style.display !== 'none');
+        visible.forEach((el, idx) => {
+          el.classList.toggle('last-fut', idx === visible.length - 1);
+        });
+      });
+    };
+
+    [1, 2, 3, 4].forEach(i => {
+      const nameIpt = document.getElementById(`iptFutName${i}`);
+      const priceIpt = document.getElementById(`iptFutPrice${i}`);
+      const noteIpt = document.getElementById(`iptFutNote${i}`);
+
+      const itemEl = document.getElementById(`futItem${i}`);
+      const nameView = document.getElementById(`viewFutName${i}`);
+      const priceView = document.getElementById(`viewFutPrice${i}`);
+      const noteView = document.getElementById(`viewFutNote${i}`);
+
+      const syncFut = () => {
+        const n = nameIpt.value;
+        const p = priceIpt.value;
+        const nt = noteIpt.value;
+
+        nameView.innerHTML = n.replace(/\\n/g, '<br>');
+        priceView.innerText = p;
+        noteView.innerText = nt;
+        noteView.style.display = nt.trim() ? 'block' : 'none';
+
+        itemEl.style.display = (n.trim() || p.trim()) ? 'flex' : 'none';
+        updateFutureBorders();
+      };
+
+      nameIpt.addEventListener('input', syncFut);
+      priceIpt.addEventListener('input', syncFut);
+      noteIpt.addEventListener('input', syncFut);
+      syncFut();
+    });
+
+    // 条款 1、2、3 动态自适应绑定（留空不显示）
     const bindTerm = (iptId, viewId) => {
       const input = document.getElementById(iptId);
       const target = document.getElementById(viewId);
@@ -406,7 +665,7 @@
         }
       };
       input.addEventListener('input', update);
-      update(); // 初始化执行一次
+      update();
     };
     bindTerm('iptTerm1', 'viewTerm1');
     bindTerm('iptTerm2', 'viewTerm2');
@@ -436,25 +695,20 @@
   <script>
     let lastEtag = null;
     let updateNotified = false;
-  
+
     async function checkUpdate() {
-      // 如果已经提示过了，就不重复打扰
       if (updateNotified) return;
-  
       try {
-        // 发送极轻量的 HEAD 请求对比版本指纹
         const res = await fetch(location.href, { method: 'HEAD', cache: 'no-store' });
         const etag = res.headers.get('etag') || res.headers.get('last-modified');
-  
         if (lastEtag && etag && lastEtag !== etag) {
           updateNotified = true;
-          showUpdateBanner(); // 发现更新，展示温和提示
+          showUpdateBanner();
         }
         lastEtag = etag;
       } catch (e) {}
     }
-  
-    // 弹出一个不遮挡视线、不破坏表单的顶部提示条
+
     function showUpdateBanner() {
       const banner = document.createElement('div');
       banner.style = `
@@ -470,12 +724,10 @@
       `;
       document.body.appendChild(banner);
     }
-  
-    // 1. 每 2 分钟检查一次
+
     setInterval(checkUpdate, 2 * 60 * 1000);
-    // 2. 用户切回网页时检查一次
     document.addEventListener('visibilitychange', () => !document.hidden && checkUpdate());
     checkUpdate();
-  </script>  
+  </script>
 </body>
 </html>
